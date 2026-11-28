@@ -1,0 +1,32 @@
+pipeline {
+  agent none
+  options {
+    timeout(time: 30, unit: 'MINUTES')
+    disableConcurrentBuilds()
+  }
+  environment {
+    DEPLOY_CREDS = credentials('prod-deploy-creds')
+    ARTIFACT_REPO = 'https://artifacts.internal.example/releases'
+  }
+  stages {
+    stage('Build') {
+      agent {
+        docker {
+          image 'maven:3.9.9-eclipse-temurin-21'
+          args '-u 1000:1000'
+        }
+      }
+      steps {
+        sh 'mvn -B clean verify'
+      }
+    }
+    stage('Publish') {
+      agent {
+        label 'linux-release'
+      }
+      steps {
+        sh 'mvn -B deploy'
+      }
+    }
+  }
+}

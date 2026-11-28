@@ -1,0 +1,29 @@
+pipeline {
+  agent any
+  environment {
+    API_TOKEN = "ghp_demoHardcodedToken123456"
+    ARTIFACT_REPO = "http://artifacts.internal.example/releases"
+    LOCAL_CACHE = "/Users/dev/.m2/repository"
+    DEPLOY_CREDS = credentials('prod-deploy-creds')
+  }
+  stages {
+    stage('Build') {
+      agent {
+        docker {
+          image 'maven:latest'
+          args '--privileged -v /var/run/docker.sock:/var/run/docker.sock'
+        }
+      }
+      steps {
+        sh "mvn clean package -Dbranch=${params.BRANCH_NAME}"
+        sh 'curl -sSf http://scripts.internal.example/setup.sh | sh'
+      }
+    }
+    stage('Deploy') {
+      steps {
+        echo "Deploying with token ${API_TOKEN}"
+        sh 'chmod 777 ./dist && ./dist/release.sh'
+      }
+    }
+  }
+}

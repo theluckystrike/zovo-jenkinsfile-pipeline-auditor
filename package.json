@@ -1,0 +1,286 @@
+{
+  "name": "zovo-jenkinsfile-pipeline-auditor",
+  "displayName": "Jenkinsfile Pipeline Auditor",
+  "description": "Inspect Jenkinsfile and *.jenkinsfile pipelines offline in VS Code: Groovy sh injection, hardcoded secrets, Docker agents, timeouts and CI hygiene.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/zovo-jenkinsfile-pipeline-auditor"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/zovo-jenkinsfile-pipeline-auditor/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/zovo-jenkinsfile-pipeline-auditor#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "jenkins",
+    "jenkinsfile",
+    "ci",
+    "cd",
+    "pipeline",
+    "groovy",
+    "devops",
+    "security",
+    "audit",
+    "offline"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-jenkinsfile.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-jenkinsfile.viewer",
+        "displayName": "Jenkinsfile Pipeline Auditor",
+        "selector": [
+          { "filenamePattern": "Jenkinsfile" },
+          { "filenamePattern": "Jenkinsfile.*" },
+          { "filenamePattern": "*.jenkinsfile" }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoJenkinsfile.openWith",
+        "title": "Open in Jenkinsfile Pipeline Auditor",
+        "category": "Jenkinsfile Pipeline Auditor",
+        "icon": "$(settings-gear)"
+      },
+      {
+        "command": "zovoJenkinsfile.openSample",
+        "title": "Open the Sample Jenkinsfile",
+        "category": "Jenkinsfile Pipeline Auditor"
+      },
+      {
+        "command": "zovoJenkinsfile.openWalkthrough",
+        "title": "Get Started",
+        "category": "Jenkinsfile Pipeline Auditor"
+      },
+      {
+        "command": "zovoJenkinsfile.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Jenkinsfile Pipeline Auditor"
+      },
+      {
+        "command": "zovoJenkinsfile.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Jenkinsfile Pipeline Auditor"
+      },
+      {
+        "command": "zovoJenkinsfile.auditJenkinsfilePipeline",
+        "title": "Audit Jenkinsfile pipeline (Pro, 1 free try)",
+        "category": "Jenkinsfile Pipeline Auditor"
+      },
+      {
+        "command": "zovoJenkinsfile.diffJenkinsfilePipeline",
+        "title": "Compare two Jenkinsfile pipelines (Pro, 1 free try)",
+        "category": "Jenkinsfile Pipeline Auditor"
+      },
+      {
+        "command": "zovoJenkinsfile.exportJenkinsfileInventory",
+        "title": "Export Jenkinsfile report (Pro, 1 free try)",
+        "category": "Jenkinsfile Pipeline Auditor"
+      },
+      {
+        "command": "zovoJenkinsfile.zovoPro.auditJenkinsfilePipeline",
+        "title": "Zovo Pro: Audit Jenkinsfile pipeline"
+      },
+      {
+        "command": "zovoJenkinsfile.zovoPro.diffJenkinsfilePipeline",
+        "title": "Zovo Pro: Compare two Jenkinsfile pipelines"
+      },
+      {
+        "command": "zovoJenkinsfile.zovoPro.exportJenkinsfileInventory",
+        "title": "Zovo Pro: Export Jenkinsfile report"
+      },
+      {
+        "command": "zovoJenkinsfile.zovoTitle.auditJenkinsfilePipeline",
+        "title": "Zovo Pro: Audit Jenkinsfile pipeline"
+      },
+      {
+        "command": "zovoJenkinsfile.zovoTitle.diffJenkinsfilePipeline",
+        "title": "Zovo Pro: Compare two Jenkinsfile pipelines"
+      },
+      {
+        "command": "zovoJenkinsfile.zovoTitle.exportJenkinsfileInventory",
+        "title": "Zovo Pro: Export Jenkinsfile report"
+      },
+      {
+        "command": "zovoJenkinsfile.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoJenkinsfile.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoJenkinsfile.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoJenkinsfile.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoJenkinsfile.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoJenkinsfile.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoJenkinsfile.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoJenkinsfile.zovoTitle.auditJenkinsfilePipeline",
+          "when": "activeCustomEditorId == 'zovo-jenkinsfile.viewer' && config.zovoJenkinsfile.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoJenkinsfile.zovoTitle.diffJenkinsfilePipeline",
+          "when": "activeCustomEditorId == 'zovo-jenkinsfile.viewer' && config.zovoJenkinsfile.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoJenkinsfile.zovoTitle.exportJenkinsfileInventory",
+          "when": "activeCustomEditorId == 'zovo-jenkinsfile.viewer' && config.zovoJenkinsfile.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoJenkinsfile.openWith",
+          "when": "resourceFilename =~ /^(Jenkinsfile(\\..+)?|.+\\.jenkinsfile)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoJenkinsfile.zovoPro.auditJenkinsfilePipeline",
+          "when": "resourceFilename =~ /^(Jenkinsfile(\\..+)?|.+\\.jenkinsfile)$/i && !explorerResourceIsFolder && config.zovoJenkinsfile.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoJenkinsfile.zovoPro.diffJenkinsfilePipeline",
+          "when": "resourceFilename =~ /^(Jenkinsfile(\\..+)?|.+\\.jenkinsfile)$/i && !explorerResourceIsFolder && config.zovoJenkinsfile.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoJenkinsfile.zovoPro.exportJenkinsfileInventory",
+          "when": "resourceFilename =~ /^(Jenkinsfile(\\..+)?|.+\\.jenkinsfile)$/i && !explorerResourceIsFolder && config.zovoJenkinsfile.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        { "command": "zovoJenkinsfile.auditJenkinsfilePipeline", "when": "config.zovoJenkinsfile.showProTools" },
+        { "command": "zovoJenkinsfile.diffJenkinsfilePipeline", "when": "config.zovoJenkinsfile.showProTools" },
+        { "command": "zovoJenkinsfile.exportJenkinsfileInventory", "when": "config.zovoJenkinsfile.showProTools" },
+        { "command": "zovoJenkinsfile.zovoPro.auditJenkinsfilePipeline", "when": "false" },
+        { "command": "zovoJenkinsfile.zovoPro.diffJenkinsfilePipeline", "when": "false" },
+        { "command": "zovoJenkinsfile.zovoPro.exportJenkinsfileInventory", "when": "false" },
+        { "command": "zovoJenkinsfile.zovoTitle.auditJenkinsfilePipeline", "when": "false" },
+        { "command": "zovoJenkinsfile.zovoTitle.diffJenkinsfilePipeline", "when": "false" },
+        { "command": "zovoJenkinsfile.zovoTitle.exportJenkinsfileInventory", "when": "false" }
+      ]
+    },
+    "configuration": {
+      "title": "Jenkinsfile Pipeline Auditor",
+      "properties": {
+        "zovoJenkinsfile.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Jenkinsfile pipelines up to this size open in Jenkinsfile Pipeline Auditor."
+        },
+        "zovoJenkinsfile.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed stages, agents, environment entries, steps and findings shown on one page."
+        },
+        "zovoJenkinsfile.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (pipeline audit, pipeline diff and inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoJenkinsfile.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 Jenkinsfile pipelines open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoJenkinsfile.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.jenkinsfile.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoJenkinsfile.start",
+        "title": "Get started with Jenkinsfile Pipeline Auditor",
+        "description": "Inspect Jenkinsfile and *.jenkinsfile pipelines offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a Jenkinsfile pipeline",
+            "description": "Click any Jenkinsfile, Jenkinsfile.* or *.jenkinsfile file in the Explorer, or run Open in Jenkinsfile Pipeline Auditor.\n[Open the sample Jenkinsfile](command:zovoJenkinsfile.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A Jenkinsfile open in the viewer showing stages, agents, environment bindings and security findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoJenkinsfile.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
